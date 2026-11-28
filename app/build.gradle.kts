@@ -27,9 +27,22 @@ android {
         versionName = libs.versions.versionName.get()
     }
 
+    // Release signing comes from the environment (tools/release.py sets it); without it the
+    // release build is unsigned.
+    val ks = System.getenv("RW_KEYSTORE")
+    if (ks != null) {
+        signingConfigs.create("release") {
+            storeFile = file(ks)
+            storePassword = System.getenv("RW_KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("RW_KEY_ALIAS")
+            keyPassword = System.getenv("RW_KEYSTORE_PASSWORD")
+        }
+    }
+
     buildTypes {
         getByName("release") {
             isMinifyEnabled = false
+            if (ks != null) signingConfig = signingConfigs.getByName("release")
         }
     }
 }

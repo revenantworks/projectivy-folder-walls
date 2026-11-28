@@ -32,8 +32,12 @@ permission, and it hands pictures to Projectivy only: any other app that asks is
 JDK 21 and the Android SDK (platform 37).
 
 ```
-./gradlew assembleRelease
+./gradlew assembleDebug
 ```
+
+Release builds are signed by the maintainer with `python tools/release.py`. The key stays off
+GitHub, and the signing certificate's SHA-256 is
+`350708c3547cb6b79e124c8d8e8b4e4403077d27b0c4d75c6298bda858e192b5`.
 
 `api/` is Projectivy's plugin API, unchanged from the developer's Apache-2.0 template
 ([spocky/projectivy-plugin-wallpaper-provider](https://github.com/spocky/projectivy-plugin-wallpaper-provider)).
