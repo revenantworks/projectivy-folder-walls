@@ -1,0 +1,6 @@
+Folder Walls for Projectivy
+Copyright 2026 Revenantworks
+
+This product includes software from the Projectivy wallpaper provider plugin template
+(https://github.com/spocky/projectivy-plugin-wallpaper-provider), licensed under the
+Apache License 2.0. The api/ module is used unchanged; the build files and app/ are modified.

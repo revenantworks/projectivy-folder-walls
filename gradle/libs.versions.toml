@@ -1,0 +1,26 @@
+[versions]
+# SDK
+appId = "com.revenantworks.folderwalls"
+compileSdk = "37"
+minSdk = "23"
+targetSdk = "37"
+versionCode = "1"
+versionName = "1.0"
+
+# Kotlin
+kotlin = "2.3.21"
+
+# Android Gradle Plugin
+agp = "9.2.0"
+
+annotation = "1.10.0"
+
+[libraries]
+kotlin-bom = { group = "org.jetbrains.kotlin", name = "kotlin-bom", version.ref = "kotlin" }
+androidx-annotation = { group = "androidx.annotation", name = "annotation", version.ref = "annotation" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }

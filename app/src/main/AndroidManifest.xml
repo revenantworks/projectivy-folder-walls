@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Read the pictures in Pictures/Wallpapers. Nothing else; no network. -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="true" />
+
+    <queries>
+        <package android:name="com.spocky.projengmenu" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/plugin_name"
+        android:icon="@mipmap/ic_launcher"
+        android:banner="@mipmap/ic_banner"
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+
+        <!-- Also in the TV's app list, so it can be opened once to grant photo access. -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Read-only, and only for files directly inside Pictures/Wallpapers. -->
+        <provider
+            android:name=".WallsProvider"
+            android:authorities="${applicationId}.walls"
+            android:exported="true"
+            tools:ignore="ExportedContentProvider" />
+
+        <service
+            android:name=".WallpaperProviderService"
+            android:exported="true"
+            android:label="@string/plugin_name"
+            android:icon="@mipmap/ic_launcher"
+            android:banner="@mipmap/ic_banner"
+            tools:ignore="ExportedService">
+
+            <!-- Projectivy finds plugins by this action. -->
+            <intent-filter>
+                <action android:name="tv.projectivy.plugin.WALLPAPER_PROVIDER" />
+            </intent-filter>
+
+            <meta-data android:name="apiVersion" android:value="1" />
+            <meta-data android:name="uuid" android:value="@string/plugin_uuid" />
+            <meta-data android:name="name" android:value="@string/plugin_name" />
+            <meta-data android:name="settingsActivity" android:value=".SettingsActivity" />
+            <meta-data android:name="itemsCacheDurationMillis" android:value="@integer/items_cache_duration_millis" />
+            <!-- TIME_ELAPSED only. -->
+            <meta-data android:name="updateMode" android:value="1" />
+        </service>
+    </application>
+</manifest>
