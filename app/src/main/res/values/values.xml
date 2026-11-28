@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plugin_name">Folder Walls</string>
+    <string name="plugin_uuid">44935360-ad73-420c-8cdd-5d628718a4be</string>
+    <string name="grant_access">Allow access to photos</string>
+    <string name="status_no_access">Folder Walls needs access to your photos to read\n%1$s</string>
+    <string name="status_empty">No pictures yet.\n\nCopy JPG, PNG or WebP files into\n%1$s\n\nThen pick Folder Walls in Projectivy: Settings, Appearance, Wallpaper, Launcher wallpaper.</string>
+    <string name="status_ok">%1$d pictures in\n%2$s\n\nPick Folder Walls in Projectivy: Settings, Appearance, Wallpaper, Launcher wallpaper.\nSet how often it changes there too: Update frequency.</string>
+    <!-- Short, so pictures added to the folder show up within half an hour. -->
+    <integer name="items_cache_duration_millis">1800000</integer>
+    <color name="projectivy_icon_background">#0B0F14</color>
+    <color name="projectivy_plugin_color">#4FD8F0</color>
+</resources>
