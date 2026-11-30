@@ -29,6 +29,8 @@ permission, and it hands pictures to Projectivy only: any other app that asks is
 
 ## Build
 
+Local checks in one command (one PASS/FAIL line per step): `python tools/ci_local.py`.
+
 JDK 21 and the Android SDK (platform 37).
 
 ```
