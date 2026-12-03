@@ -26,8 +26,11 @@ come up twice in a row. 4K pictures look best on a 4K TV.
 
 Folder Walls reads only the files directly inside `Pictures/Wallpapers`. It has no internet
 permission, and it hands pictures to Projectivy only: any other app that asks is refused.
+To report a way around that, see [`SECURITY.md`](SECURITY.md).
 
 ## Build
+
+Local checks in one command (one PASS/FAIL line per step): `python tools/ci_local.py`.
 
 JDK 21 and the Android SDK (platform 37).
 
