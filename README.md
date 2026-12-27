@@ -48,7 +48,7 @@ GitHub, and the signing certificate's SHA-256 is
 
 ## Made with AI
 
-Revenantworks™ builds with AI: Claude wrote this plugin, and a person tested it on a Fire TV
+Revenantworks™ builds with AI: an AI model wrote this plugin, and a person tested it on a Fire TV
 (Hisense AFTCIBFBD1, Fire OS 8) before release.
 
 ## License
